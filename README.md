@@ -26,7 +26,7 @@ You need Node 22 or newer. Python 3.12 is only needed to regenerate or check the
 ```
 npm ci
 npm test            # engine vs oracle, page engine vs port (with injected faults), type check
-npm run check:oracle   # the committed oracle file is exactly what its producer writes
+npm run check:oracle   # the committed oracle file is what its producer writes (exact values exactly; floating-point to 1e-12)
 npm run check:live     # the live page is exactly this repo's page (reads one public page)
 ```
 
