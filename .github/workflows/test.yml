@@ -1,0 +1,28 @@
+# Runs the tests on every push and pull request: the engine against the exact oracle, the page's inline engine against the
+# TypeScript port (with deliberate faults that must be caught), the type check, and that the committed oracle file is
+# exactly what its producer writes. The live-page check is not here: it depends on what is deployed, not on this commit.
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm test
+      - run: npm run check:oracle

@@ -1,0 +1,20 @@
+{
+  "name": "uni-mirror-lab",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Mirror Lab: which question is worth asking? A hidden mirror answers any pair of numbers; an exact Bayesian guesser scores every pair by expected free energy. Source of the page at universalnaturalintelligence.com/mirror-lab.",
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "test": "tsx test/mirror_lab_oracle.ts && tsx test/mirror_lab_parity.ts && tsc --noEmit",
+    "oracle": "python -I oracle/mirror-lab-oracle.py > oracle/mirror_lab_golden.json",
+    "check:oracle": "node scripts/check-oracle.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "serve": "node scripts/serve.mjs . 4173"
+  },
+  "devDependencies": {
+    "@types/node": "^25.9.1",
+    "tsx": "^4.22.3",
+    "typescript": "^6.0.3"
+  }
+}
